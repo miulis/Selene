@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selene</title>
+  <meta name="theme-color" content="#d9b3e8" />
+  <meta name="description" content="Selene — tu ciclo, tu luna. Todo queda en tu dispositivo." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Selene" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="public/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="public/icons/favicon-16.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="public/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.20/dist/98.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/windows.css" />
+  <link rel="stylesheet" href="styles/orb.css" />
+  <link rel="stylesheet" href="styles/calendar.css" />
+  <link rel="stylesheet" href="styles/notes.css" />
+  <link rel="stylesheet" href="styles/self-care.css" />
+  <link rel="stylesheet" href="styles/statistics.css" />
+  <link rel="stylesheet" href="styles/settings.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/taskbar.css" />
+  <link rel="stylesheet" href="styles/desktop.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+  <div class="ambient-layer" id="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="title-plate">
+      <span class="plate-wing" id="plate-wing-l" aria-hidden="true"></span>
+      <span class="plate-label pixel">Selene.os <span class="plate-moon" id="plate-moon" aria-hidden="true"></span></span>
+      <span class="plate-wing flip" id="plate-wing-r" aria-hidden="true"></span>
+    </div>
+    <div class="greeting-wrap">
+      <button id="greet-btn" type="button" class="greet-pill"><span id="greet-label" class="pixel">Hola, Milu!</span><span class="kao">꒰ঌ(˶ˆᗜˆ˵)໒꒱</span></button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <!-- Widget (solo pantallas chicas) -->
+    <section class="today-widget" id="today-widget">
+      <button type="button" class="tw-btn" id="tw-btn">
+        <span class="tw-ico" id="tw-ico" aria-hidden="true"></span>
+        <span class="tw-text">
+          <span class="tw-day" id="tw-day">—</span>
+          <span class="tw-phase" id="tw-phase"></span>
+          <span class="tw-next" id="tw-next"></span>
+        </span>
+      </button>
+    </section>
+
+    <!-- Iconos desktop -->
+    <div class="desk-icons" id="desk-icons"></div>
+
+    <!-- Orbe del ciclo -->
+    <section class="window app-win" id="win-cycle" data-win="cycle">
+      <div class="title-bar">
+        <div class="title-bar-text"><span>☾</span><span data-i18n="win_cycle">Ciclo.exe</span></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-min="cycle"></button>
+          <button aria-label="Maximize" disabled></button>
+          <button aria-label="Close" data-close="cycle"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="magic-card">
+          <i class="bracket b-tl"></i><i class="bracket b-tr"></i><i class="bracket b-bl"></i><i class="bracket b-br"></i>
+          <span class="c-ornament c-tl" id="orn-tl"></span>
+          <span class="c-ornament c-tr" id="orn-tr"></span>
+          <span class="c-ornament c-bl" id="orn-bl"></span>
+          <span class="c-ornament c-br" id="orn-br"></span>
+
+          <div class="orb-stage">
+            <svg id="cycle-ring-svg" viewBox="0 0 264 264" aria-hidden="true"></svg>
+            <div class="orb-core">
+              <div class="orb-kicker pixel" id="orb-kicker">DÍA DEL CICLO</div>
+              <div class="orb-day pixel" id="orb-day">—</div>
+              <div class="orb-countdown" id="orb-countdown"></div>
+              <div class="orb-wings" id="orb-wings" aria-hidden="true"></div>
+              <div class="orb-phase pixel" id="orb-phase">—</div>
+            </div>
+          </div>
+
+          <button id="btn-orb-info" class="orb-help" type="button" aria-label="Info">?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendario -->
+    <section class="window app-win" id="win-calendar" data-win="calendar">
+      <div class="title-bar">
+        <div class="title-bar-text"><span>✦</span><span data-i18n="win_calendar">Calendario</span></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-min="calendar"></button>
+          <button aria-label="Maximize" disabled></button>
+          <button aria-label="Close" data-close="calendar"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="cal-top">
+          <button id="btn-prev-m" type="button" aria-label="Mes anterior">‹</button>
+          <strong id="cal-title" class="pixel"></strong>
+          <button id="btn-next-m" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <div class="cal-actions">
+          <button id="btn-log-today" type="button" data-i18n="btn_log_today">Registrar hoy</button>
+          <button id="btn-history" type="button" data-i18n="btn_history">Ver historial</button>
+        </div>
+
+        <details class="range-details">
+          <summary data-i18n="add_range_title">Agregar período anterior (inicio y fin)</summary>
+          <div class="range-box">
+            <div>
+              <label style="font-size:0.69rem;" for="range-start" data-i18n="lbl_start">Inicio</label>
+              <input id="range-start" type="date" />
+            </div>
+            <div>
+              <label style="font-size:0.69rem;" for="range-end" data-i18n="lbl_end">Fin</label>
+              <input id="range-end" type="date" />
+            </div>
+            <div class="full">
+              <button id="btn-add-range" class="btn-pink" type="button" data-i18n="btn_save_range">Guardar rango</button>
+              <span class="msg" id="range-msg"></span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Notas -->
+    <section class="window app-win" id="win-notes" data-win="notes">
+      <div class="title-bar">
+        <div class="title-bar-text"><span>✧</span><span data-i18n="win_notes">Notas</span></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-min="notes"></button>
+          <button aria-label="Maximize" disabled></button>
+          <button aria-label="Close" data-close="notes"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="day-row">
+          <strong id="notes-day-label"></strong>
+          <button id="btn-today" type="button" data-i18n="btn_today">Hoy</button>
+        </div>
+
+        <div class="cat-grid">
+          <button id="btn-cat-emotions" type="button" data-i18n="cat_emotions">Emociones</button>
+          <button id="btn-cat-symptoms" type="button" data-i18n="cat_symptoms">Síntomas</button>
+          <button id="btn-cat-intimacy" type="button" data-i18n="cat_intimacy">Intimidad</button>
+        </div>
+
+        <div class="log-grid">
+          <div class="log-stats">
+            <div class="stat-row">
+              <span class="stat-ico">⚡</span>
+              <div class="energy-bar" id="energy-bar" role="slider" tabindex="0" aria-label="Energía" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              <span id="energy-pct" class="stat-val">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-ico pk">♡</span>
+              <span class="stat-label" data-i18n="stat_mood">Ánimo:</span>
+              <span class="stat-val" id="stat-mood">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-ico pk" id="stat-drop"></span>
+              <span class="stat-label" data-i18n="stat_cramps">Cólicos:</span>
+              <span class="stat-val" id="stat-cramps">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-ico">☾</span>
+              <span class="stat-label" data-i18n="stat_sleep">Sueño:</span>
+              <input id="f-sleep" type="number" min="0" max="24" step="0.5" inputmode="decimal" aria-label="Sueño (horas)" />
+              <span class="stat-val">h</span>
+            </div>
+          </div>
+          <textarea id="note-text" maxlength="2000" placeholder="Escribí una nota..."></textarea>
+        </div>
+
+        <div class="selected-preview" id="selected-preview">Elegí categorías para marcar cómo te sentís.</div>
+
+        <button id="btn-save-entry" class="btn-pink" type="button" data-i18n="btn_save_entry">Guardar nota</button>
+        <div class="msg" id="note-msg"></div>
+
+        <div class="entries-head">
+          <span id="entries-title"></span>
+          <button id="btn-toggle-entries" type="button"></button>
+        </div>
+        <div id="entries-list"></div>
+      </div>
+    </section>
+
+    <!-- Selfcare -->
+    <section class="window app-win" id="win-tips" data-win="tips">
+      <span class="win-wing w-l" id="tips-wing-l" aria-hidden="true"></span>
+      <span class="win-wing w-r" id="tips-wing-r" aria-hidden="true"></span>
+      <div class="title-bar">
+        <div class="title-bar-text"><span>✿</span><span>celestial_wisdom.chm</span></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-min="tips"></button>
+          <button aria-label="Maximize" disabled></button>
+          <button aria-label="Close" data-close="tips"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="tip-card">
+          <div class="tip-title" data-i18n="tip_title">Tip del día:</div>
+          <div id="tip-text"></div>
+          <div class="tip-note" id="tip-note"></div>
+        </div>
+        <div class="rem-filters" id="rem-filters"></div>
+        <div id="rem-list"></div>
+        <div class="rem-alert" id="rem-alert"></div>
+        <p class="rem-src" id="rem-src"></p>
+      </div>
+      <div class="status-bar"><p class="status-bar-field" id="rem-status"></p></div>
+    </section>
+
+    <!-- Stats -->
+    <section class="window app-win" id="win-stats" data-win="stats">
+      <div class="title-bar">
+        <div class="title-bar-text"><span>☾</span><span id="stats-title">Stats.exe</span></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-min="stats"></button>
+          <button aria-label="Maximize" disabled></button>
+          <button aria-label="Close" data-close="stats"></button>
+        </div>
+      </div>
+      <div class="window-body" id="stats-body"></div>
+    </section>
+
+    <!-- Ajustes -->
+    <section class="window app-win" id="win-backup" data-win="backup">
+      <div class="title-bar">
+        <div class="title-bar-text"><span>☾</span><span data-i18n="win_backup">Configuración</span></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-min="backup"></button>
+          <button aria-label="Maximize" disabled></button>
+          <button aria-label="Close" data-close="backup"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="cfg-row">
+          <button id="btn-edit-data" class="btn-gold" type="button" data-i18n="btn_edit_data">Modificar datos</button>
+          <button id="btn-lang" type="button">ES / EN</button>
+        </div>
+        <div class="cfg-row" style="margin-top:8px;">
+          <button id="btn-notify" type="button"></button>
+          <button id="btn-install" type="button" hidden></button>
+        </div>
+        <p class="msg cfg-hint" id="pwa-hint"></p>
+        <p class="msg" style="margin-top:10px;" id="backup-sub">Exportá o importá tu archivo local cuando quieras.</p>
+        <div class="backup-actions">
+          <button id="btn-export" class="btn-pink" type="button"><span id="floppy-ico" aria-hidden="true"></span><span data-i18n="btn_export">Exportar .json</span></button>
+          <label class="btn-like" for="file-import" tabindex="0" id="lbl-import"><span data-i18n="btn_import">Importar .json</span></label>
+          <input id="file-import" type="file" accept="application/json,.json" style="display:none;" />
+        </div>
+        <div class="privacy-box" id="privacy-banner">Todos los datos viven en tu navegador, es 100% privado :)</div>
+        <div class="msg" id="backup-msg"></div>
+      </div>
+    </section>
+  </main>
+
+  
+  <div class="modal-bg" id="dialog-modal">
+    <div class="window app-win modal-card dialog-card">
+      <div class="title-bar">
+        <div class="title-bar-text" id="dialog-title">Confirmación</div>
+        <div class="title-bar-controls"><button aria-label="Close" id="btn-close-dialog"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="win-alert-row">
+          <div class="win-alert-icon">?</div>
+          <div id="dialog-msg"></div>
+        </div>
+        <div class="dialog-actions" id="dialog-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- pop up de categorias -->
+  <div class="modal-bg" id="cat-modal">
+    <div class="window app-win modal-card">
+      <div class="title-bar">
+        <div class="title-bar-text" id="cat-modal-title">Categoría</div>
+        <div class="title-bar-controls"><button aria-label="Close" id="btn-close-cat"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="opts-list" id="cat-options-list"></div>
+        <div class="f-group" style="display:flex;gap:6px;">
+          <input id="cat-custom-input" type="text" placeholder="Agregar opción propia..." maxlength="28" />
+          <button id="btn-cat-add-custom" type="button" data-i18n="btn_add_custom">+ Añadir</button>
+        </div>
+        <button id="btn-done-cat" class="btn-pink" type="button" data-i18n="btn_apply">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setup -->
+  <div class="modal-bg" id="setup-modal">
+    <div class="window app-win modal-card">
+      <div class="title-bar">
+        <div class="title-bar-text"><span>✦</span><span data-i18n="setup_title">Test de inicio</span></div>
+        <div class="title-bar-controls"><button aria-label="Close" id="btn-close-setup"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="f-group">
+          <label for="f-nick" data-i18n="f_nick">¿Cómo querés que te llame?</label>
+          <input id="f-nick" type="text" maxlength="24" placeholder="tu apodo" />
+        </div>
+        <div class="two-col">
+          <div class="f-group">
+            <label for="f-cycle" data-i18n="f_cycle">Duración habitual del ciclo (días)</label>
+            <input id="f-cycle" type="number" min="18" max="60" value="28" />
+          </div>
+          <div class="f-group">
+            <label for="f-period-len" data-i18n="f_period_len">¿Cuántos días suele durar tu período?</label>
+            <input id="f-period-len" type="number" min="1" max="15" value="5" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="f-group">
+            <label for="f-last-start" data-i18n="f_last_start">Último período: inicio (opcional)</label>
+            <input id="f-last-start" type="date" />
+          </div>
+          <div class="f-group">
+            <label for="f-last-end" data-i18n="f_last_end">Último período: fin (opcional)</label>
+            <input id="f-last-end" type="date" />
+          </div>
+        </div>
+        <div class="f-group">
+          <label for="f-bc" data-i18n="f_bc">¿Usás método anticonceptivo? (opcional)</label>
+          <select id="f-bc">
+            <option value="skip" data-i18n="opt_skip">Prefiero no contestar</option>
+            <option value="no" data-i18n="opt_no">No</option>
+            <option value="pill" data-i18n="opt_pill">Pastillas / Hormonal</option>
+            <option value="other" data-i18n="opt_other">Otro método</option>
+          </select>
+        </div>
+        <div class="setup-actions">
+          <button id="btn-save-setup" class="btn-pink" type="button" data-i18n="btn_start_app">Guardar y entrar</button>
+          <button id="btn-cancel-setup" type="button" data-i18n="btn_cancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Start -->
+  <div class="start-menu" id="start-menu" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-msg"></span>
+    <button id="toast-undo" type="button" class="btn-pink">Deshacer</button>
+  </div>
+
+  <!-- Taskbar -->
+  <nav class="taskbar">
+    <button id="btn-all-wins" class="btn-pink start-btn" type="button"><span class="start-heart">♥</span><span>Start</span></button>
+    <span class="tb-sep"></span>
+    <div class="task-tabs" id="task-tabs"></div>
+    <div class="tray" aria-hidden="true"><span id="wifi-ico" class="wifi"></span><span id="clock">--:--</span></div>
+  </nav>
+
+  <script src="src/core/constants.js"></script>
+  <script src="src/core/dom.js"></script>
+  <script src="src/ui/sprites.js"></script>
+  <script src="src/data/categories.js"></script>
+  <script src="src/core/i18n.js"></script>
+  <script src="src/data/tips.js"></script>
+  <script src="src/core/dates.js"></script>
+  <script src="src/core/storage.js"></script>
+  <script src="src/core/session.js"></script>
+  <script src="src/core/moon.js"></script>
+  <script src="src/core/cycle.js"></script>
+  <script src="src/features/cycle-view.js"></script>
+  <script src="src/ui/dialogs.js"></script>
+  <script src="src/features/period-actions.js"></script>
+  <script src="src/features/calendar.js"></script>
+  <script src="src/features/notes.js"></script>
+  <script src="src/data/self-care.js"></script>
+  <script src="src/features/self-care.js"></script>
+  <script src="src/pwa/pwa.js"></script>
+  <script src="src/features/statistics.js"></script>
+  <script src="src/features/tips.js"></script>
+  <script src="src/ui/window-manager.js"></script>
+  <script src="src/ui/render.js"></script>
+  <script src="src/features/setup.js"></script>
+  <script src="src/ui/events.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

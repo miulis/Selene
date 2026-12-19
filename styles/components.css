@@ -1,0 +1,46 @@
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+  width: 100%;
+  padding: 6px 8px;
+  font-family: "Space Mono", monospace !important;
+  font-size: 0.78rem !important;
+  color: var(--ink) !important;
+  background-color: #ffffff !important;
+}
+select { height: 32px; padding-right: 32px; }
+textarea { resize: vertical; }
+
+.modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(49, 32, 66, 0.56); display: none; align-items: center; justify-content: center; padding: 14px; }
+.modal-bg.open { display: flex; }
+.modal-card { width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; margin-bottom: 0 !important; }
+.window.app-win.modal-card { max-width: 450px; }
+.window.app-win.dialog-card { max-width: 370px; }
+.win-alert-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.win-alert-icon { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: #fff0bd; border: 2px solid var(--gold-deep); display: grid; place-items: center; font-family: "Silkscreen", monospace; font-size: 0.85rem; font-weight: 700; }
+#dialog-msg { font-size: 0.78rem; line-height: 1.45; white-space: pre-line; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.opts-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.opt-btn { min-width: 0 !important; font-family: "Space Mono", monospace !important; font-size: 0.72rem !important; padding: 5px 8px !important; background: #ffffff !important; border: 1.5px solid #8b6fa8 !important; box-shadow: none !important; cursor: pointer; }
+.opt-btn.picked { background: #ffd1ea !important; border-color: var(--pink) !important; font-weight: 700; }
+.f-group { margin-bottom: 10px; }
+.f-group label { display: block; font-size: 0.74rem; font-weight: 700; margin-bottom: 3px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.setup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.toast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: max-content;
+  bottom: calc(var(--taskbar-h) + 12px);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 420px);
+  padding: 8px 10px 8px 12px;
+  font-size: 0.74rem;
+  background: var(--win-cream);
+  border: 2px solid var(--gold);
+  box-shadow: 3px 3px 0 rgba(49, 32, 66, 0.25), inset 0 0 0 2px #fffaf0;
+}

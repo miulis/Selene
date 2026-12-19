@@ -1,0 +1,73 @@
+/*Pantallas chicas: una app a la vez */
+@media (max-width: 899px) {
+  .win-wing.w-l { left: -6px; }
+  .win-wing.w-r { right: -6px; }
+  .plate-label { font-size: 0.78rem; padding: 6px 14px; }
+  .log-grid { grid-template-columns: 1fr; }
+  #note-text { min-height: 84px; }
+
+  .desk-icons {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 8px 4px;
+    justify-items: center;
+    padding: 4px 0 8px;
+  }
+  .desk-icon { width: 100%; height: auto; padding: 6px 2px !important; }
+  .desk-icon .di-img svg { width: 64px; height: 64px; }
+  .desk-icon .di-label { font-size: 0.7rem; max-width: 100%; }
+
+  .today-widget { display: block; margin: 2px 0 14px; }
+  .tw-btn {
+    width: 100%;
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 10px 12px !important;
+    min-height: 0 !important;
+    background: var(--win-cream) !important;
+    border: 2px solid var(--gold) !important;
+    box-shadow: inset 0 0 0 2px #fffaf0, 3px 3px 0 rgba(49, 32, 66, 0.22) !important;
+    font-family: "Space Mono", monospace !important;
+    font-size: 0.74rem !important;
+  }
+  .tw-ico { line-height: 0; flex-shrink: 0; }
+  .tw-ico svg { width: 52px; height: 52px; display: block; }
+  .tw-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tw-day { font-family: "Silkscreen", sans-serif; font-size: 0.95rem; color: #a8316f; }
+  .tw-phase { font-weight: 700; }
+  .tw-next { color: var(--ink-soft); font-size: 0.7rem; }
+
+  body.mobile-app { overflow: hidden; height: 100vh; height: 100dvh; }
+  body.mobile-app header.topbar { display: none; }
+  header.topbar { justify-content: center; }
+  .title-plate { margin: 0 auto; }
+  .greeting-wrap { width: 100%; justify-content: center; }
+  .pn-desk { display: none; }
+  .pn-mob { display: inline; }
+  body.mobile-app .today-widget, body.mobile-app .desk-icons { display: none; }
+  body.mobile-app .window.app-win[data-win]:not(.hidden) {
+    position: fixed;
+    left: 10px; right: 10px; top: 24px; bottom: auto;
+    z-index: 30;
+    margin: 0;
+    width: auto;
+    max-width: none !important;
+    max-height: calc(100vh - var(--taskbar-h) - 36px);
+    max-height: calc(100dvh - var(--taskbar-h) - 36px);
+    display: flex;
+    flex-direction: column;
+  }
+  body.mobile-app .window.app-win[data-win] .window-body { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+  body.mobile-app .window.app-win[data-win] .title-bar-controls button:not([data-close]) { display: none; }
+  body.mobile-app #win-cycle .orb-stage { width: min(300px, 100%); }
+  .window.app-win .title-bar-controls button { position: relative; }
+  .window.app-win .title-bar-controls button::after { content: ""; position: absolute; inset: -12px -10px; }
+}
+  

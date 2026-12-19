@@ -1,0 +1,31 @@
+/* Pestaña de stats */
+.st-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.st-tabs button { flex: 1; font-family: "Silkscreen", sans-serif; font-size: 0.62rem; padding: 6px 4px; min-width: 0; }
+.st-tabs button.on { background: #ffe3f1; box-shadow: inset 1px 1px #fff, inset -1px -1px #d98ab3; color: #a0336f; }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-card { background: #fff8e8; border: 2px solid #e4ad3c; box-shadow: inset 1px 1px #fff, 2px 2px 0 rgba(139,111,168,.3); padding: 8px 6px 10px; text-align: center; }
+.st-card .lbl { font-family: "Silkscreen", sans-serif; font-size: 0.56rem; letter-spacing: .06em; color: #7b55c9; text-transform: uppercase; }
+.st-card .big .u { font-size: 0.5em; margin-left: 6px; letter-spacing: .04em; }
+.st-card .big { font-family: "Silkscreen", sans-serif; font-size: 2rem; color: #a083d1; line-height: 1.25; }
+.st-badge { display: inline-block; font-family: "Space Mono", monospace; font-size: 0.68rem; padding: 2px 8px; border-radius: 10px; background: #e6dcff; color: #5b3d9e; }
+.st-badge.pk { background: #ffd6e8; color: #a0336f; }
+.st-badge.gd { background: #fff0b8; color: #8a6300; }
+.st-panel { background: #fff8e8; border: 2px solid #cdb67a; padding: 8px; margin-top: 8px; }
+.st-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.74rem; }
+.st-row .nm { flex: 0 0 38%; min-width: 0; font-family: "Space Mono", monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-track { flex: 1; height: 16px; background: #fff; border: 2px solid #cdb67a; display: flex; gap: 2px; padding: 2px; }
+.st-seg { flex: 1; min-width: 0; }
+.st-seg.off { background: transparent; }
+.st-row .n { flex: 0 0 22px; text-align: right; font-family: "Silkscreen", sans-serif; font-size: 0.6rem; color: #7b55c9; }
+.st-hint { font-family: "Space Mono", monospace; font-size: 0.7rem; color: #7a6a94; margin: 8px 2px 0; }
+.st-calib { text-align: center; padding: 6px 4px 2px; }
+.st-calib img { width: 150px; max-width: 60%; height: auto; display: block; margin: 0 auto 8px; image-rendering: auto; }
+.st-bar { height: 22px; border: 2px solid #b98ac8; background: #fff; display: flex; gap: 3px; padding: 3px; margin: 6px 6px 10px; }
+.st-bar i { flex: 1; min-width: 0; }
+.st-calib p { font-size: 0.8rem; margin: 0 6px 6px; line-height: 1.45; }
+.st-hist-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 0.72rem; }
+.st-hist-row .mo { flex: 0 0 52px; font-family: "Silkscreen", sans-serif; font-size: 0.58rem; color: #7b55c9; }
+.st-hist-row .len { flex: 0 0 30px; font-family: "Silkscreen", sans-serif; font-size: 0.6rem; text-align: right; }
+.st-hbar { flex: 1; height: 14px; background: #f1e8ff; border: 2px solid #cdb67a; display: flex; }
+.st-hbar .per { background: #ff6fb0; }
+.st-hbar .rest { background: #b99af0; }

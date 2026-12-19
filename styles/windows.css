@@ -1,0 +1,49 @@
+/* Ventanas abiertas */
+main.workspace {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 130px);
+  padding: 16px;
+}
+
+.window.app-win {
+  position: relative;
+  background: var(--win-grey);
+  box-shadow: 4px 4px 0 rgba(49, 32, 66, 0.24), inset -1px -1px 0 #4f3866, inset 1px 1px 0 #ffffff, inset -2px -2px 0 #9d8fb0, inset 2px 2px 0 #f1ecf6;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+.window.app-win.hidden { display: none !important; }
+
+.window.app-win .title-bar {
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  padding: 4px 6px;
+  height: auto;
+  user-select: none;
+  touch-action: none;
+}
+body.desktop-mode .window.app-win[data-win] .title-bar { cursor: grab; }
+body.desktop-mode .window.app-win[data-win] .title-bar:active { cursor: grabbing; }
+
+.window.app-win .title-bar-text {
+  font-family: "Silkscreen", monospace;
+  font-size: 0.73rem;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 rgba(79, 56, 102, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.window.app-win .window-body { margin: 6px; padding: 2px; }
+
+body.desktop-mode .window.app-win[data-win] { position: absolute; margin-bottom: 0; }
+body.desktop-mode .window.app-win[data-win]:not(.hidden) { display: flex; flex-direction: column; }
+body.desktop-mode .window.app-win[data-win] .window-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #c9a6e8 #f6ecfb; }
+body.desktop-mode .window.app-win[data-win] .title-bar,
+body.desktop-mode .window.app-win[data-win] .status-bar { flex: 0 0 auto; }
+body.desktop-mode #win-cycle { width: 380px; }
+body.desktop-mode #win-calendar { width: 440px; }
+body.desktop-mode #win-notes { width: 380px; }
+body.desktop-mode #win-tips { width: 400px; }
+body.desktop-mode #win-backup { width: 300px; }
+body.desktop-mode #win-stats { width: 400px; }

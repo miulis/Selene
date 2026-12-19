@@ -1,0 +1,29 @@
+/* Filtros, tarjetas de consejos, avisos y señales */
+.win-wing { position: absolute; z-index: 6; top: -17px; line-height: 0; pointer-events: none; filter: drop-shadow(1px 1px 0 rgba(49, 32, 66, 0.25)); }
+.win-wing svg { image-rendering: pixelated; }
+.win-wing.w-l { left: -20px; }
+.win-wing.w-r { right: -20px; transform: scaleX(-1); }
+.tip-card { background: #fff8dc; border: 1.5px solid #cdb67a; box-shadow: inset 1px 1px #ffffff; padding: 10px 12px; font-size: 0.78rem; line-height: 1.5; }
+.tip-title { font-weight: 700; margin-bottom: 4px; color: #8c2d68; }
+.tip-note { font-size: 0.6rem; color: var(--ink-soft); margin-top: 8px; }
+
+.rem-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.rem-filters .row2 { width: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
+.rem-chip { font-family: "Silkscreen", sans-serif; font-size: 0.56rem; padding: 4px 8px; min-width: 0; min-height: 0; }
+.rem-chip.on { background: #ffe3f1; color: #a0336f; box-shadow: inset 1px 1px #fff, inset -1px -1px #d98ab3; }
+.rem-chip.ph.on { background: #efe6ff; color: #5b3d9e; box-shadow: inset 1px 1px #fff, inset -1px -1px #a083d1; }
+.rem-card { background: #fffdf5; border: 2px solid #e4ad3c; box-shadow: inset 1px 1px #fff, 2px 2px 0 rgba(139,111,168,.25); padding: 8px 10px; margin-top: 8px; }
+.rem-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rem-title { font-family: "Silkscreen", sans-serif; font-size: 0.66rem; color: #6b3f93; letter-spacing: .02em; flex: 1; min-width: 0; }
+.rem-pill { font-family: "Space Mono", monospace; font-size: 0.62rem; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.rem-pill.prac { background: #e6dcff; color: #5b3d9e; }
+.rem-pill.inf { background: #ffe9a8; color: #7a5600; }
+.rem-card p { margin: 5px 0 0; font-size: 0.74rem; line-height: 1.45; }
+.rem-warn { margin-top: 5px; font-family: "Space Mono", monospace; font-size: 0.66rem; color: #a0336f; line-height: 1.4; }
+.rem-ph { font-family: "Space Mono", monospace; font-size: 0.62rem; color: #8a7aa8; margin-top: 4px; }
+.rem-alert { margin-top: 12px; background: #ffe6ef; border: 2px solid #e0307f; box-shadow: inset 1px 1px #fff, 2px 2px 0 rgba(224,48,127,.25); padding: 8px 10px; font-size: 0.74rem; line-height: 1.45; }
+.rem-alert b { font-family: "Silkscreen", sans-serif; font-size: 0.66rem; color: #b01c63; display: block; margin-bottom: 4px; }
+.rem-alert ul { margin: 0; padding-left: 16px; }
+.rem-alert li { margin: 3px 0; }
+.rem-src { margin: 8px 2px 0; font-family: "Space Mono", monospace; font-size: 0.6rem; color: #8a7aa8; }
+#rem-status { font-size: 0.68rem; }

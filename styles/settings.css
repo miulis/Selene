@@ -1,0 +1,6 @@
+/* Ajustes */
+.privacy-box { margin-top: 10px; padding: 8px 10px; background: #fff0f8; border: 1.5px dashed var(--pink); font-size: 0.72rem; color: var(--ink); }
+.cfg-hint { font-family: "Space Mono", monospace; font-size: 0.66rem; color: #7a6a94; margin: 6px 2px 0; line-height: 1.4; }
+.cfg-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.backup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.backup-actions button { display: inline-flex; align-items: center; gap: 6px; }

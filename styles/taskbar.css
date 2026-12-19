@@ -1,0 +1,43 @@
+/* Barra de tareas (Taskbar) */
+nav.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--taskbar-h);
+  padding: 5px 8px;
+  background: var(--taskbar);
+  border-top: 2px solid #ffffff;
+  box-shadow: 0 -2px 0 #8b6fa8;
+  overflow-x: auto;
+}
+nav.taskbar button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.start-btn { font-weight: 700; }
+.start-heart { color: #ff3d92; font-size: 0.85rem; }
+.tb-sep { width: 2px; align-self: stretch; background: #b9a6cc; box-shadow: 1px 0 #fff; margin: 2px 2px; flex-shrink: 0; }
+.tab-ico { display: inline-flex; line-height: 0; }
+.tab-ico svg { width: 18px; height: 18px; image-rendering: pixelated; }
+.task-tabs { display: flex; gap: 6px; min-width: 0; overflow: hidden; }
+nav.taskbar .win-tab { flex-shrink: 1; min-width: 0; }
+.win-tab span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+.win-tab.active { background: #e6ccef !important; box-shadow: inset -1px -1px #ffffff, inset 1px 1px #4f3866 !important; }
+.tray {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  background: #e6dcee;
+  border: 1px solid #8b6fa8;
+  box-shadow: inset 1px 1px #7b6a8a, inset -1px -1px #ffffff;
+}
+.tray .wifi { display:inline-flex; line-height:0; }
+.tray .wifi.off { opacity:.4; filter:grayscale(1); }
+
+[hidden] { display: none !important; }

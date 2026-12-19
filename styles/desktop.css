@@ -1,0 +1,91 @@
+/* iconos del escritorio y menu start ampliado*/
+.desk-icons {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 100px);
+  grid-auto-columns: 96px;
+  height: calc(100vh - 150px);
+  align-content: start;
+  gap: 2px 0;
+}
+.desk-icon {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  width: 96px;
+  height: 100px;
+  padding: 4px 2px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 0.62rem !important;
+}
+.desk-icon .di-img { display: block; line-height: 0; }
+.desk-icon .di-img svg { width: 48px; height: 48px; display: block; filter: drop-shadow(2px 2px 0 rgba(49, 32, 66, 0.28)); }
+.desk-icon .di-label {
+  max-width: 90px;
+  padding: 1px 4px;
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 1px 0 0 rgba(255, 255, 255, 0.95), -1px 0 0 rgba(255, 255, 255, 0.95);
+}
+.desk-icon.selected .di-label, .desk-icon:focus-visible .di-label { background: #7b5ea7; color: #ffffff; text-shadow: none; }
+
+.today-widget { display: none; }
+
+.start-menu {
+  position: fixed;
+  left: 6px;
+  bottom: calc(var(--taskbar-h) - 2px);
+  z-index: 45;
+  display: flex;
+  min-width: 240px;
+  padding: 3px;
+  background: var(--win-grey);
+  box-shadow: 4px 4px 0 rgba(49, 32, 66, 0.24), inset -1px -1px 0 #4f3866, inset 1px 1px 0 #ffffff, inset -2px -2px 0 #9d8fb0, inset 2px 2px 0 #f1ecf6;
+}
+.sm-band {
+  width: 28px;
+  flex-shrink: 0;
+  padding: 8px 4px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-shadow: 1px 1px 0 rgba(79, 56, 102, 0.5);
+  background: linear-gradient(0deg, #f08fc0, #b9a1f2);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: left;
+}
+.sm-list { flex: 1; display: flex; flex-direction: column; padding: 2px 0; min-width: 0; }
+.sm-item {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  padding: 4px 12px !important;
+  text-align: left;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 0.72rem !important;
+}
+.sm-item:hover, .sm-item:focus-visible { background: #7b5ea7 !important; color: #ffffff !important; }
+.sm-ico { display: inline-flex; width: 26px; justify-content: center; line-height: 0; flex-shrink: 0; }
+.sm-ico svg { width: 26px; height: 26px; }
+.sm-glyph { font-size: 1.05rem; line-height: 1; color: var(--gold-deep); }
+.sm-sep { height: 2px; margin: 3px 4px; background: #b9a6cc; box-shadow: 0 1px #ffffff; }
